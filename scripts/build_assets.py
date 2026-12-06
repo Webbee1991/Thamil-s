@@ -1,67 +1,44 @@
 #!/usr/bin/env python3
-"""Generate web-ready imagery without exposing private portfolio data."""
+"""Build the public portfolio's branded social preview and optimized portrait."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'portrait-source.png'
-WEBP = ROOT / 'portrait.webp'
-SOCIAL = ROOT / 'social-preview.png'
+SOURCE = ROOT / "portrait-executive.webp"
+WEBP = ROOT / "portrait.webp"
+SOCIAL = ROOT / "social-preview.png"
 
+def font(style, size):
+    fonts = {"bold": "DejaVuSans-Bold.ttf", "sans": "DejaVuSans.ttf"}
+    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + fonts[style], size)
 
-def font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    directory = Path('/usr/share/fonts/truetype/dejavu')
-    options = {
-        'sans': 'DejaVuSans.ttf',
-        'bold': 'DejaVuSans-Bold.ttf',
-        'serif': 'DejaVuSerif.ttf',
-    }
-    return ImageFont.truetype(str(directory / options[name]), size)
-
-
-def build() -> None:
+def build():
     if not SOURCE.is_file():
-        raise SystemExit('Missing portrait-source.png; cannot build portfolio image assets.')
+        raise SystemExit("Missing portrait-executive.webp")
+    with Image.open(SOURCE) as file:
+        picture = file.convert("RGB")
+    optimized = picture.copy()
+    optimized.thumbnail((900, 900), Image.Resampling.LANCZOS)
+    optimized.save(WEBP, "WEBP", quality=85, method=6)
 
-    with Image.open(SOURCE) as loaded:
-        portrait = loaded.convert('RGB')
+    card = Image.new("RGB", (1200, 630), "#0b121b")
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((29, 31, 1171, 599), radius=28, outline="#39505a", width=2)
+    d.rectangle((32, 31, 43, 599), fill="#8ce2d3")
+    d.text((91, 95), "CONTINUOUS IMPROVEMENT  /  EXECUTION EXCELLENCE", font=font("bold", 16), fill="#8ce2d3")
+    d.text((88, 167), "CHENTHAMIL", font=font("bold", 57), fill="#f1f4f2")
+    d.text((88, 239), "SELVAN", font=font("bold", 79), fill="#f1f4f2")
+    d.line((92, 352, 679, 352), fill="#43646d", width=2)
+    d.text((91, 384), "Digital & CX Transformation", font=font("bold", 24), fill="#dbe7e9")
+    d.text((91, 424), "Project Management  /  Business Analysis", font=font("sans", 18), fill="#acbfc9")
+    d.text((91, 532), "webbee1991.github.io/Thamil-s/", font=font("sans", 17), fill="#8ce2d3")
+    image = ImageOps.fit(picture, (358, 470), method=Image.Resampling.LANCZOS, centering=(0.5, 0.36))
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 357, 469), radius=19, fill=255)
+    d.rounded_rectangle((771, 72, 1142, 559), radius=26, fill="#173038", outline="#548578", width=2)
+    card.paste(image, (778, 78), mask)
+    card.save(SOCIAL, "PNG", optimize=True)
+    print(f"Optimized portrait {WEBP.stat().st_size:,} bytes; social preview {SOCIAL.stat().st_size:,} bytes")
 
-    portrait.thumbnail((900, 900), Image.Resampling.LANCZOS)
-    portrait.save(WEBP, 'WEBP', quality=83, method=6)
-
-    card = Image.new('RGB', (1200, 630), '#173c35')
-    draw = ImageDraw.Draw(card)
-    draw.rounded_rectangle((16, 16, 1184, 614), radius=28, outline='#55756b', width=2)
-    draw.rectangle((0, 0, 16, 630), fill='#d8f297')
-    draw.rounded_rectangle((75, 77, 234, 113), radius=16, fill='#d8f297')
-    draw.text((93, 84), 'PORTFOLIO', font=font('bold', 15), fill='#173c35')
-    draw.text((76, 145), 'CHENTHAMIL', font=font('bold', 51), fill='#fffefa')
-    draw.text((76, 211), 'SELVAN', font=font('bold', 65), fill='#fffefa')
-    draw.line((78, 303, 665, 303), fill='#7f9c8f', width=2)
-    draw.text((76, 334), 'BUSINESS ANALYSIS  /  CX TRANSFORMATION',
-              font=font('bold', 18), fill='#d8f297')
-    draw.text((76, 370), 'AI & AUTOMATION  /  PROJECT DELIVERY',
-              font=font('bold', 18), fill='#d8f297')
-    draw.text((76, 446), 'Turning customer friction into',
-              font=font('serif', 24), fill='#f8f7f2')
-    draw.text((76, 480), 'simpler, smarter operations.',
-              font=font('serif', 24), fill='#f8f7f2')
-    draw.text((76, 570), 'webbee1991.github.io/Thamil-s/',
-              font=font('sans', 17), fill='#cedecc')
-
-    # Retain the supplied portrait, framed in a light rounded card.
-    draw.rounded_rectangle((762, 71, 1123, 555), radius=26, fill='#c9ddb0')
-    draw.rounded_rectangle((749, 59, 1110, 543), radius=26, fill='#fffefa')
-    visible = ImageOps.fit(portrait, (337, 459), method=Image.Resampling.LANCZOS,
-                           centering=(0.5, 0.40))
-    mask = Image.new('L', (337, 459), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 336, 458), radius=17, fill=255)
-    card.paste(visible, (761, 71), mask)
-
-    card.save(SOCIAL, 'PNG', optimize=True)
-    print(f'Portrait: {WEBP.name} ({WEBP.stat().st_size:,} bytes)')
-    print(f'Social card: {SOCIAL.name} ({SOCIAL.stat().st_size:,} bytes)')
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     build()

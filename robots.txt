@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /Thamil-s/
+Sitemap: https://webbee1991.github.io/Thamil-s/sitemap.xml

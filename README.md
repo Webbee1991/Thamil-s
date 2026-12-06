@@ -1,22 +1,20 @@
 # Chenthamil Selvan — Executive Digital Portfolio
 
-**Live:** https://webbee1991.github.io/Thamil-s/
+**Live website:** https://webbee1991.github.io/Thamil-s/
 
-Premium responsive portfolio focused on **Continuous Improvement**, **Execution Excellence**, **Project Management**, **Digital & CX Transformation**, business-led AI and analytics.
+Professional portfolio for **Continuous Improvement & Execution Excellence**, Project Management, Digital & CX Transformation, responsible AI, and decision intelligence.
 
-## Pages
-- `index.html` — executive homepage, portfolio, execution approach, credentials, career story and contact links.
-- `resume.html` — current public, printer-friendly resume with a **Print / Save as PDF** action (no external PDF service required).
-- `portrait-executive.webp` — exact professional suit portrait previously embedded in the homepage, now a separate cacheable asset.
-- `social-preview.png` — social sharing preview.
+## Site pages
+- `index.html`: public executive portfolio, flagship projects, execution approach, experience and certifications.
+- `resume.html`: accessible recruiter-friendly online resume, print/save PDF option.
+- `Thamil_Resume.pdf`: generated downloadable PDF version of `resume.html`. Contains no contact-reduction percentages.
+- `sitemap.xml`, `robots.txt`, `404.html`: discoverability and graceful navigation.
+- `portrait-executive.webp`: public suit portrait.
+- `social-preview.png`: branded social image generated from the current professional portrait and homepage positioning.
 
-## External links
-- LinkedIn: https://in.linkedin.com/in/chenthamil-selvan-50705254
-- Portfolio: https://webbee1991.github.io/Thamil-s/
-- GitHub: https://github.com/Webbee1991/Thamil-s
+## Release and security
+GitHub Actions builds assets and a PDF using Pillow and WeasyPrint, then **publishes only allowlisted files** to GitHub Pages instead of copying all repository images and PDFs. Older files still exist in GitHub history/repository and are **not** deleted by this publish process.
 
-## Business claims
-Contact reductions of 9% (2024), 17% (2025), and 11% (2026 YTD) remain in the detailed portfolio case study, not the resume. The year-to-date result should receive a reporting cutoff date when verified. FTE efficiency is mentioned without a numerical headcount or savings claim.
+**Current portfolio impact figures:** program-level YoY reductions of 9% in 2024, 17% in 2025, and 11% in 2026 YTD. The exact YTD cutoff should be disclosed once confirmed; these figures are intentionally excluded from the resume.
 
-## Deployment
-GitHub Actions automatically publishes changes to GitHub Pages on push to `main`. The existing workflow continues to build its own optimized `portrait.webp` and `social-preview.png` assets. `portrait-executive.webp` remains independent.
+**Credentials:** Certified ScrumMaster® (CSM®) confirmed by portfolio owner. A certificate verification URL can be added when available.
