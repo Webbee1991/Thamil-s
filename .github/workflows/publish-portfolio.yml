@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -33,19 +33,6 @@ jobs:
 
       - name: Generate downloadable resume PDF
         run: python scripts/build_resume.py
-
-      - name: Persist generated images and resume for both GitHub Pages modes
-        run: |
-          set -euo pipefail
-          git add -- portrait.webp social-preview.png Thamil_Resume.pdf
-          if git diff --cached --quiet; then
-            echo "Portfolio images are up to date."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Generate optimized portrait and social preview [skip ci]"
-            git push origin HEAD:main
-          fi
 
       - name: Identify GitHub Pages publishing mode
         id: pages
