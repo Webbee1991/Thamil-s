@@ -1,20 +1,14 @@
-# Chenthamil Selvan — Executive Digital Portfolio
+# Chenthamil Selvan — Project Management & Business Transformation
 
-**Live website:** https://webbee1991.github.io/Thamil-s/
+[Portfolio](https://webbee1991.github.io/Thamil-s/) · [Online résumé](https://webbee1991.github.io/Thamil-s/resume.html) · [Download PDF](https://webbee1991.github.io/Thamil-s/Thamil_Resume.pdf)
 
-Professional portfolio for **Continuous Improvement & Execution Excellence**, Project Management, Digital & CX Transformation, responsible AI, and decision intelligence.
+The homepage presents six Maersk projects, project and people leadership, delivery practices, work history and credentials. The contact reduction chart reports regional results. The U.S. pilot separately tracks email contacts per shipment.
 
-## Site pages
-- `index.html`: public executive portfolio, flagship projects, execution approach, experience and certifications.
-- `resume.html`: accessible recruiter-friendly online resume, print/save PDF option.
-- `Thamil_Resume.pdf`: generated downloadable PDF version of `resume.html`. Contains no contact-reduction percentages.
-- `sitemap.xml`, `robots.txt`, `404.html`: discoverability and graceful navigation.
-- `portrait-executive.webp`: public suit portrait.
-- `social-preview.png`: branded social image generated from the current professional portrait and homepage positioning.
+## Updating the résumé
 
-## Release and security
-GitHub Actions builds assets and a PDF using Pillow and WeasyPrint, then **publishes only allowlisted files** to GitHub Pages instead of copying all repository images and PDFs. Older files still exist in GitHub history/repository and are **not** deleted by this publish process.
+1. Replace `Thamil_Resume.pdf` with the approved PDF under the same name. Keep its portfolio link and QR code pointed at the site root.
+2. Update the accessible text in `resume.html` to match the new document. Check that both pages use the same target for PDF downloads.
+3. Run `python scripts/build_resume.py` to check the PDF and the links. This validation step keeps the supplied PDF intact.
+4. Check the headline, contact details and project descriptions on `index.html` and update the sitemap dates when the pages change.
 
-**Current portfolio impact figures:** program-level YoY reductions of 9% in 2024, 17% in 2025, and 11% in 2026 YTD. The exact YTD cutoff should be disclosed once confirmed; these figures are intentionally excluded from the resume.
-
-**Credentials:** Certified ScrumMaster® (CSM®) confirmed by portfolio owner. A certificate verification URL can be added when available.
+The publishing workflow runs on the main branch. It builds the portrait and link preview with `scripts/build_assets.py`, validates the résumé, and packages the public site for GitHub Pages. The Pages artifact includes the two pages, the approved PDF, the portrait, the social preview, the sitemap, robots.txt and the 404 page.
