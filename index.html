@@ -281,6 +281,59 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  .bar-row span{font-size:.81rem}
 }
 
+/* A reported result and a project scope count have different labels. */
+.case-fact { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
+.fact-label,.example-flag,.outcome-caption {
+  display: block; font-size: .68rem; line-height: 1.5; font-weight: 750;
+  text-transform: uppercase; letter-spacing: .115em;
+}
+.fact-label { color: var(--muted); }
+.fact-line { display:flex; flex-wrap:wrap; align-items:baseline; gap: 0 .55rem; margin-top:4px }
+.fact-line strong { color: var(--accent); font-size: 2rem; line-height:1.18; letter-spacing:-.04em }
+.fact-line span { font-size:1.04rem; color:var(--text); font-weight:700; letter-spacing:-.01em }
+.fact-note { color:var(--muted); font-size:.91rem; line-height:1.56; margin-top:6px }
+.project-content .case-links { display:flex; align-items:flex-start; flex-wrap:wrap; gap:0 23px; margin-top:13px }
+.case-links details { min-width:0; max-width:100%; width:fit-content; margin:0; }
+.case-links details[open] { width:100%; }
+.case-links summary { width:fit-content; font-weight:700; line-height:1.4; font-size:.88rem; min-height:44px; list-style:none; cursor:pointer; padding:10px 0; display:flex; gap:9px; align-items:center }
+.case-links summary::-webkit-details-marker {display:none}
+.impact-model summary,.example-flag,.outcome-caption { color:var(--amber) }
+html[data-theme=light] .impact-model { --amber:#894b1b }
+.impact-model summary::after { content:'+'; font-size:.98rem; line-height:1; border-radius:50%; border:1px solid var(--line); width:24px; height:24px; display:grid; place-items:center }
+.impact-model[open] summary::after { content:'−' }
+.impact-model .calculator {
+  background:var(--bg); border:1px solid var(--line); border-left:3px solid var(--amber);
+  border-radius:8px; padding:clamp(15px,1.45vw,21px); margin:6px 0 10px;
+}
+.impact-model h4 { color:var(--text); font-size:1.15rem; letter-spacing:-.02em; margin:6px 0 }
+.impact-model .assumption { font-size:.91rem; min-height:0; line-height:1.55; margin:0 0 16px }
+.sim-label,.calc-controls {display:flex;align-items:center;gap:12px;justify-content:space-between}
+.sim-label { font-size:.85rem; font-weight:650 }
+.setting { font-size:1.03rem; color:var(--amber); font-variant-numeric:tabular-nums }
+.impact-model input { display:block; width:100%; height:38px; margin:0; cursor:pointer; accent-color:var(--amber) }
+.impact-model output { display:block; margin-top:5px; padding:14px 0 0; border-top:1px solid var(--line) }
+.impact-model output strong { display:block; color:var(--text); font-size:1.18rem;line-height:1.32;letter-spacing:-.018em;margin:4px 0 }
+.impact-model .math {display:block; font-size:.865rem; color:var(--muted); line-height:1.55}
+.impact-model .calc-controls { margin-top:12px }
+.impact-model .calc-controls small { color:var(--muted); font-size:.77rem; line-height:1.5; font-weight:400; letter-spacing:0; text-transform:none }
+.impact-model .calc-controls button { cursor:pointer; font-size:.81rem; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 12px; min-height:40px }
+.impact-model button:hover { border-color:var(--amber) }
+.more-card .project-content .case-links { gap:0 14px }
+.more-card .project-content .case-links summary { font-size:.84rem; gap:6px }
+.more-card .project-content .case-links details summary::after { width:20px; height:20px }
+.more-card .project-tags { margin-top:16px }
+@media(min-width:1051px) {
+  .more-card .case-fact { min-height:164px }
+}
+@media(max-width:550px) {
+  .project-content .case-links { flex-direction:column; gap:0 }
+  .case-links details { width:100% }
+  .case-links details summary { justify-content:space-between; width:100% }
+  .case-links details+details { border-top:1px solid var(--line) }
+  .impact-model input { height:44px }
+}
+@media print { .impact-model {display:none} }
+
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -333,13 +386,39 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  <div class="project-content">
   <div class="project-number">Project 01</div>
   <h3>AI-assisted customer responses</h3>
-  <p>I led the business rollout of a tool that drafts customer replies. Service agents can start with an AI draft, but every response still needs their review and approval.</p>
+  <p>I led the business rollout of an AI drafting tool. I defined requirements with customer service teams and coordinated testing with engineers.</p>
+  <div class="case-fact">
+    <div class="fact-label">Approval control</div>
+    <div class="fact-line"><strong>1</strong> <span>required agent review</span></div>
+    <div class="fact-note">The tool drafts the reply. An agent must approve it before it goes to the customer.</div>
+  </div>
   <div class="project-tags"><span>AI rollout</span><span>User testing</span><span>Approval controls</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for AI-assisted customer responses</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for AI-assisted customer responses</span></summary>
    <dl class="detail-copy"><dt>Business need</dt><dd>Customer service teams spent time preparing replies to recurring inquiries. We wanted to help them draft responses while keeping control of what went to customers.</dd>
 <dt>My role</dt><dd>I defined requirements with service teams and coordinated design reviews, testing and business validation with engineers.</dd>
 <dt>What changed</dt><dd>The new workflow generates the first draft. An agent reviews and approves it before it can be sent to a customer.</dd></dl>
   </details>
+  <details class="impact-model" data-model="1">
+    <summary>What-if calculator<span class="sr-only"> for reply time</span></summary>
+    <div class="calculator" data-nosnippet>
+     <div class="example-flag">Hypothetical example</div>
+     <h4>Reply time</h4>
+     <p class="assumption">Assume each of 100 replies takes 8 minutes without AI. Both timings include review and approval.</p>
+     <div class="slider-wrap" hidden>
+      <div class="sim-label"><label for="estimate-1">Minutes per reply with AI</label><span class="setting" aria-hidden="true">6</span></div>
+      <input type="range" id="estimate-1" min="2" max="10" step="0.5" value="6" aria-describedby="demo-1">
+     </div>
+     <noscript>Minutes per reply with AI – 6</noscript>
+     <output for="estimate-1" aria-live="polite" aria-atomic="true">
+      <span class="outcome-caption">Example result</span>
+      <strong>25% less time per reply</strong>
+      <span class="math">2 minutes saved per reply, or 200 minutes for 100 replies.</span>
+     </output>
+     <div class="calc-controls"><small id="demo-1">This calculation uses sample data for illustration only.</small><button hidden type="button">Reset</button></div>
+    </div>
+   </details>
+  </div>
  </div>
  <div class="project-visual"><div class="mini-label">How a reply reaches a customer</div><ol class="workflow"><li class="workflow-step"><b>01</b><strong>Customer submits an inquiry</strong></li><li class="workflow-step"><b>02</b><strong>AI prepares a draft</strong></li><li class="workflow-step control"><b>03</b><strong>Agent reviews and approves</strong></li><li class="workflow-step"><b>04</b><strong>Agent sends the response</strong></li></ol><div class="visual-note">The agent has the final say on what goes to the customer.</div></div>
 </article>
@@ -347,13 +426,39 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  <div class="project-content">
   <div class="project-number">Project 02</div>
   <h3>Invoice quality and dispute management</h3>
-  <p>I led projects to improve invoice accuracy and timeliness. I traced recurring errors and delays, then introduced a common process for verifying payer details and resolving disputed invoices.</p>
+  <p>I led projects to improve invoice accuracy and timeliness by tracing recurring errors and finding where invoices stalled.</p>
+  <div class="case-fact">
+    <div class="fact-label">Process change</div>
+    <div class="fact-line"><strong>1</strong> <span>shared verification process</span></div>
+    <div class="fact-note">I standardized how teams verify payer details when resolving disputed invoices.</div>
+  </div>
   <div class="project-tags"><span>Invoice accuracy</span><span>Billing controls</span><span>Exception resolution</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for Invoice quality and dispute management</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for Invoice quality and dispute management</span></summary>
    <dl class="detail-copy"><dt>Business need</dt><dd>Teams needed a consistent way to investigate billing errors, late invoices and disputes over the responsible payer.</dd>
 <dt>My role</dt><dd>I analyzed recurring errors, traced delays through the invoicing process and helped document the checks teams use when investigating exceptions.</dd>
 <dt>What changed</dt><dd>Teams now follow the same payer verification procedure when resolving a disputed invoice.</dd></dl>
   </details>
+  <details class="impact-model" data-model="2">
+    <summary>What-if calculator<span class="sr-only"> for invoice accuracy</span></summary>
+    <div class="calculator" data-nosnippet>
+     <div class="example-flag">Hypothetical example</div>
+     <h4>Invoice accuracy</h4>
+     <p class="assumption">Assume 40 of 1,000 invoices had an error before the payer check. That gives a starting error rate of 4%.</p>
+     <div class="slider-wrap" hidden>
+      <div class="sim-label"><label for="estimate-2">New error rate (%)</label><span class="setting" aria-hidden="true">3</span></div>
+      <input type="range" id="estimate-2" min="0" max="6" step="0.1" value="3" aria-describedby="demo-2">
+     </div>
+     <noscript>New error rate (%) – 3</noscript>
+     <output for="estimate-2" aria-live="polite" aria-atomic="true">
+      <span class="outcome-caption">Example result</span>
+      <strong>10 fewer incorrect invoices</strong>
+      <span class="math">30 of 1,000 invoices would contain an error.</span>
+     </output>
+     <div class="calc-controls"><small id="demo-2">This calculation uses sample data for illustration only.</small><button hidden type="button">Reset</button></div>
+    </div>
+   </details>
+  </div>
  </div>
  <div class="project-visual"><div class="mini-label">Invoice review</div>
 <dl class="checks">
@@ -367,12 +472,20 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
   <div class="project-number">Project 03</div>
   <h3>Customer contact reduction</h3>
   <p>I worked with customer experience and product teams to identify why customers contacted us again, including missing booking confirmations and unclear payment status updates.</p>
+  <div class="case-fact">
+    <div class="fact-label">Regional result</div>
+    <div class="fact-line"><strong>16%</strong> <span>fewer customer contacts</span></div>
+    <div class="fact-note">January–November 2026 compared with the same months in 2025.</div>
+  </div>
   <div class="project-tags"><span>Root cause analysis</span><span>Regional reporting</span><span>2026 U.S. pilot</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for Customer contact reduction</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for Customer contact reduction</span></summary>
    <dl class="detail-copy"><dt>Investigation</dt><dd>I reviewed repeated inquiries and reopened cases across email, phone and chat. We used those findings to prioritize changes to booking confirmations and payment updates.</dd>
 <dt>Regional results</dt><dd>I tracked program results in weekly dashboards. Customer contacts across North America and Latin America fell 9% in 2024 and 17% in 2025, each compared with the previous year. From January through November 2026, the regional program recorded 16% fewer contacts than in the same period of 2025.</dd>
 <dt>U.S. pilot in 2026</dt><dd>For a separate U.S. pilot, I compared email contacts per shipment against an eight-week baseline. I grouped 100+ contact reasons by process, platform and customer behavior to prioritize fixes.</dd></dl>
   </details>
+  
+  </div>
  </div>
  <div class="project-visual"><div class="mini-label">Regional contact reduction</div>
 <div class="region">North America &amp; Latin America</div>
@@ -384,13 +497,39 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  <div class="project-content">
   <div class="project-number">Project 04</div>
   <h3>Productivity management platform</h3>
-  <p>I built a tracker that gives operations teams a shared view of workload and handling times for resource planning.</p>
+  <p>I built an activity tracker to help managers compare workloads and plan how to allocate work.</p>
+  <div class="case-fact">
+    <div class="fact-label">Platform scope</div>
+    <div class="fact-line"><strong>3</strong> <span>connected tools</span></div>
+    <div class="fact-note">Teams can compare activity levels and handling times in the same report.</div>
+  </div>
   <div class="project-tags"><span>Power Apps</span><span>SharePoint</span><span>Power BI</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for Productivity management platform</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for Productivity management platform</span></summary>
    <dl class="detail-copy"><dt>Business need</dt><dd>Activity data was spread across sources, making it difficult to compare workload and handling time.</dd>
 <dt>What I built</dt><dd>I connected a Power Apps activity tracker to SharePoint and created and validated Power BI reports.</dd>
 <dt>How teams use it</dt><dd>Managers can review workload patterns and handling times when planning how to allocate work.</dd></dl>
   </details>
+  <details class="impact-model" data-model="4">
+    <summary>What-if calculator<span class="sr-only"> for reporting time</span></summary>
+    <div class="calculator" data-nosnippet>
+     <div class="example-flag">Hypothetical example</div>
+     <h4>Reporting time</h4>
+     <p class="assumption">Assume one report per workday, five workdays per week and 30 minutes per report before automation.</p>
+     <div class="slider-wrap" hidden>
+      <div class="sim-label"><label for="estimate-4">Minutes per report with the tracker</label><span class="setting" aria-hidden="true">20</span></div>
+      <input type="range" id="estimate-4" min="5" max="40" step="1" value="20" aria-describedby="demo-4">
+     </div>
+     <noscript>Minutes per report with the tracker – 20</noscript>
+     <output for="estimate-4" aria-live="polite" aria-atomic="true">
+      <span class="outcome-caption">Example result</span>
+      <strong>50 minutes saved per week</strong>
+      <span class="math">Weekly reporting time would change from 150 to 100 minutes.</span>
+     </output>
+     <div class="calc-controls"><small id="demo-4">This calculation uses sample data for illustration only.</small><button hidden type="button">Reset</button></div>
+    </div>
+   </details>
+  </div>
  </div>
  
 </article>
@@ -398,12 +537,38 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  <div class="project-content">
   <div class="project-number">Project 05</div>
   <h3>Chatbot automation</h3>
-  <p>I worked with engineers to expand a chatbot that answers routine process questions, reducing the need to consult subject matter experts.</p>
+  <p>I worked with engineers to help staff find process guidance without waiting for a specialist.</p>
+  <div class="case-fact">
+    <div class="fact-label">Delivery scope</div>
+    <div class="fact-line"><strong>2</strong> <span>chatbot versions</span></div>
+    <div class="fact-note">The first answered routine questions. I co-developed the second to handle requests that needed more context.</div>
+  </div>
   <div class="project-tags"><span>Knowledge sharing</span><span>Self-service</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for Chatbot automation</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for Chatbot automation</span></summary>
    <dl class="detail-copy"><dt>Business need</dt><dd>Staff relied on experienced colleagues for answers to frequently repeated process questions.</dd>
 <dt>My contribution</dt><dd>I helped engineers expand the process guidance available through the chatbot. Staff can now look up common answers directly.</dd></dl>
   </details>
+  <details class="impact-model" data-model="5">
+    <summary>What-if calculator<span class="sr-only"> for self-service rate</span></summary>
+    <div class="calculator" data-nosnippet>
+     <div class="example-flag">Hypothetical example</div>
+     <h4>Self-service rate</h4>
+     <p class="assumption">Imagine 100 routine queries reach the chatbot. Count a query as resolved only if no specialist has to step in.</p>
+     <div class="slider-wrap" hidden>
+      <div class="sim-label"><label for="estimate-5">Queries resolved by the chatbot</label><span class="setting" aria-hidden="true">25</span></div>
+      <input type="range" id="estimate-5" min="0" max="100" step="1" value="25" aria-describedby="demo-5">
+     </div>
+     <noscript>Queries resolved by the chatbot – 25</noscript>
+     <output for="estimate-5" aria-live="polite" aria-atomic="true">
+      <span class="outcome-caption">Example result</span>
+      <strong>25% self-service rate</strong>
+      <span class="math">75 of 100 queries would still need a specialist.</span>
+     </output>
+     <div class="calc-controls"><small id="demo-5">This calculation uses sample data for illustration only.</small><button hidden type="button">Reset</button></div>
+    </div>
+   </details>
+  </div>
  </div>
  
 </article>
@@ -411,12 +576,38 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  <div class="project-content">
   <div class="project-number">Project 06</div>
   <h3>Service quality</h3>
-  <p>I analyzed customer feedback and satisfaction scores to identify service failures and helped automate reporting across email, phone and chat.</p>
+  <p>I used customer feedback and satisfaction scores to identify service failures and helped automate quality reporting.</p>
+  <div class="case-fact">
+    <div class="fact-label">Reporting coverage</div>
+    <div class="fact-line"><strong>3</strong> <span>service channels</span></div>
+    <div class="fact-note">Automated reporting covers email, phone and chat.</div>
+  </div>
   <div class="project-tags"><span>Customer feedback</span><span>Quality reporting</span></div>
-  <details class="project-detail"><summary>View project details<span class="sr-only"> for Service quality</span></summary>
+  <div class="case-links">
+  <details class="project-detail"><summary>Project details<span class="sr-only"> for Service quality</span></summary>
    <dl class="detail-copy"><dt>Investigation</dt><dd>I reviewed customer comments alongside satisfaction scores to identify the service failures behind low ratings.</dd>
 <dt>What changed</dt><dd>Automated quality reporting gives teams a way to review service performance across three channels and identify where to investigate further.</dd></dl>
   </details>
+  <details class="impact-model" data-model="6">
+    <summary>What-if calculator<span class="sr-only"> for customer satisfaction</span></summary>
+    <div class="calculator" data-nosnippet>
+     <div class="example-flag">Hypothetical example</div>
+     <h4>Customer satisfaction</h4>
+     <p class="assumption">Compare two periods with 100 survey responses each and the same mix of channels. Start with 84 satisfied customers.</p>
+     <div class="slider-wrap" hidden>
+      <div class="sim-label"><label for="estimate-6">Satisfied customers in the next period</label><span class="setting" aria-hidden="true">88</span></div>
+      <input type="range" id="estimate-6" min="60" max="100" step="1" value="88" aria-describedby="demo-6">
+     </div>
+     <noscript>Satisfied customers in the next period – 88</noscript>
+     <output for="estimate-6" aria-live="polite" aria-atomic="true">
+      <span class="outcome-caption">Example result</span>
+      <strong>4 percentage points higher</strong>
+      <span class="math">Customer satisfaction would change from 84% to 88%.</span>
+     </output>
+     <div class="calc-controls"><small id="demo-6">This calculation uses sample data for illustration only.</small><button hidden type="button">Reset</button></div>
+    </div>
+   </details>
+  </div>
  </div>
  
 </article>
@@ -525,6 +716,65 @@ html[data-theme=light] .bar-row:last-of-type .fill{background:#966040}
  area.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||reduce.matches)return;const r=area.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--ry',(x*13).toFixed(2)+'deg');card.style.setProperty('--rx',(-y*11).toFixed(2)+'deg');card.style.setProperty('--px',(50+x*55).toFixed(2)+'%');card.style.setProperty('--py',(35+y*55).toFixed(2)+'%');});
  area.addEventListener('pointerleave',()=>{card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg');card.style.setProperty('--px','50%');card.style.setProperty('--py','35%');});
  if('IntersectionObserver' in window&&!reduce.matches){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px 100px'});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}else{document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));}
+// What-if examples. All values are local to the open page.
+const describeExample = (kind, value) => {
+  const abs = Math.abs;
+  const number = n => n.toLocaleString('en-US', {maximumFractionDigits: 2});
+  const units = (n, unit) => number(n) + ' ' + unit + (n === 1 ? '' : 's');
+  switch (kind) {
+    case '1': {
+      const delta = 8 - value;
+      const word = delta > 0 ? 'saved' : 'added';
+      return [
+        delta ? number(abs(delta) / 8 * 100) + '% ' + (delta > 0 ? 'less' : 'more') + ' time per reply' : 'No change in reply time',
+        delta ? units(abs(delta), 'minute') + ' ' + word + ' per reply, or ' + units(abs(delta) * 100, 'minute') + ' for 100 replies.' : '100 replies would still take 800 minutes.'
+      ];
+    }
+    case '2': {
+      const count = Math.round(value * 10), delta = 40 - count;
+      return [
+        delta ? abs(delta) + (delta > 0 ? ' fewer' : ' more') + ' incorrect ' + (abs(delta) === 1 ? 'invoice' : 'invoices') : 'No change in invoice errors',
+        count + ' of 1,000 invoices would contain an error.'
+      ];
+    }
+    case '4': {
+      const weekly = value * 5, delta = 150 - weekly;
+      return [
+        delta ? units(abs(delta), 'minute') + (delta > 0 ? ' saved' : ' added') + ' per week' : 'No change in reporting time',
+        delta ? 'Weekly reporting time would change from 150 to ' + weekly + ' minutes.' : 'Weekly reporting would still take 150 minutes.'
+      ];
+    }
+    case '5':
+      return [value + '% self-service rate', (100-value) + ' of 100 queries would still need a specialist.'];
+    case '6': {
+      const delta = value - 84;
+      return [
+        delta ? units(abs(delta), 'percentage point') + (delta > 0 ? ' higher' : ' lower') : 'No change in satisfaction',
+        delta ? 'Customer satisfaction would change from 84% to ' + value + '%.' : 'Customer satisfaction would stay at 84%.'
+      ];
+    }
+  }
+};
+for (const panel of document.querySelectorAll('.impact-model')) {
+  const input = panel.querySelector('input');
+  const reset = panel.querySelector('button');
+  const update = () => {
+    const [headline, detail] = describeExample(panel.dataset.model, Number(input.value));
+    panel.querySelector('.setting').textContent = input.value + (panel.dataset.model==='2' ? '%' : '');
+    panel.querySelector('output strong').textContent = headline;
+    panel.querySelector('.math').textContent = detail;
+  };
+  input.addEventListener('input',update);
+  reset.addEventListener('click', () => {
+    input.value = input.defaultValue;
+    update();
+    input.focus();
+  });
+  update();
+  panel.querySelector('.slider-wrap').hidden = false;
+  reset.hidden = false;
+}
+
 })();
 </script>
 </body>
